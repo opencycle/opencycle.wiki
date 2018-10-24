@@ -1,5 +1,3 @@
-## Installation
-
 First either git clone the repository with Git.
        
 ```bash
