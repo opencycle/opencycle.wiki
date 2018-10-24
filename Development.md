@@ -1,5 +1,3 @@
-# Development
-
 If you want to contribute to Opencycle you will need to configure and install the app for local development.
 
 ## Docker
