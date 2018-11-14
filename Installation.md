@@ -1,38 +1,47 @@
-First either git clone the repository with Git.
-       
-```bash
-$ git clone git@github.com:opencycle/opencycle.git .
-```
+#### Package
 
-Or alternatively download and extract the latest package
-from the [releases](https://github.com/opencycle/opencycle/releases) page.
+The easiest way to install Opencycle is to download and extract the latest package
+from the [releases](https://github.com/opencycle/opencycle/releases) page and upload it to your web server. This contains everything you need to begin [configuration](#configuration). 
 
 ```bash
 $ wget https://github.com/opencycle/opencycle/archive/master.zip
 $ unzip opencycle-master.zip
 ```
 
-#### Composer
+#### Git
 
-Then you will need to also install and run [Composer](https://getcomposer.org/) to install the dependencies.
+Alternatively you can clone the repository with Git and checkout the latest release.
+       
+```bash
+$ git clone git@github.com:opencycle/opencycle.git .
+$ git checkout 0.1.0
+```
+
+You will then also need to install and run [Composer](https://getcomposer.org/) to install the dependencies.
 
 ```bash
-$ composer install
+$ composer install --no-dev
+```
+
+And then either [Yarn](https://yarnpkg.com/lang/en/) or [NPM](https://www.npmjs.com/get-npm) to compile the assets.
+
+```bash
+$ yarn production
+or
+$ npm install && npm run production
 ```
 
 ## Configuration
 
 #### Installer
 
-The easiest way to configure Opencycle is with the built in installer.
+The easiest way to configure Opencycle is with the built in installer. Simply follow the installation instructions above and then visit the installation to begin.
 
-```bash
-$ php artisan opencycle:install
-```
+http://yourdomain.com/install
 
 #### Manually
 
-Of if you want you can configure it manually.
+Of if you want more control you can configure Opencycle manually.
 
 First you will need to generate an application key and link the storage directory.
 
