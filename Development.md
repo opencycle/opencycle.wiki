@@ -6,6 +6,7 @@ The easiest way to run Opencycle locally is with [Docker](https://www.docker.com
 An example `docker-compose.override.yml` file is included. You can bring up the required containers with docker-compose.
 
 ```bash
+$ git clone git@github.com:opencycle/opencycle.git .
 $ docker-compose up -d
 ```
 
@@ -15,9 +16,20 @@ This will expose a local server on port `8090`. You can also then run artisan co
 $ docker-compose run opencycle php artisan migrate
 ```
 
+## Artisan Serve
+
+You can also build the app manually and serve the application with the built in PHP web server.
+
+```bash
+$ git clone git@github.com:opencycle/opencycle.git .
+$ composer install
+$ yarn install && yarn production
+$ php artisan serve
+```
+
 ## Configuration
 
-Remember to set the `APP_ENV` in your `.env` file to `local` and optionally set `APP_DEBUG` to `true` to enable PHP error reporting.
+You will need to copy `.env.example` to `.env` and remember to set the `APP_ENV` to `local` and optionally set `APP_DEBUG` to `true` to enable PHP error reporting.
 
 ## Dummy data
 
