@@ -1,4 +1,4 @@
-If you want to contribute to Opencycle you will need to configure and install the app for local development.
+If you want to contribute to Opencycle you will need to configure and install the app for local development. Copy `.env.example` to `.env` and remember to set the `APP_ENV` to `local` and optionally set `APP_DEBUG` to `true` to enable PHP error reporting.
 
 ## Docker
 
@@ -26,10 +26,6 @@ $ composer install
 $ yarn install && yarn production
 $ php artisan serve
 ```
-
-## Configuration
-
-You will need to copy `.env.example` to `.env` and remember to set the `APP_ENV` to `local` and optionally set `APP_DEBUG` to `true` to enable PHP error reporting.
 
 ## Dummy data
 
