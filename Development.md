@@ -1,8 +1,12 @@
 If you want to contribute to Opencycle you will need to configure and install the app for local development.
 
-Follow the instructions to [manually configure](https://github.com/opencycle/opencycle/wiki/Configuration)  Opencycle and copy `.env.example` to `.env` but remember to set the `APP_ENV` to `local` and optionally set `APP_DEBUG` to `true` to enable PHP error reporting.
+## Environment
 
-## Docker
+First copy `.env.example` to `.env` but remember to set the `APP_ENV` to `local` and optionally set `APP_DEBUG` to `true` to enable PHP error reporting.
+
+## Running
+
+### Docker
 
 The easiest way to run Opencycle locally is with [Docker](https://www.docker.com/).
 An example `docker-compose.override.yml` file is included. You can bring up the required containers with docker-compose.
@@ -12,13 +16,25 @@ $ git clone git@github.com:opencycle/opencycle.git .
 $ docker-compose up -d
 ```
 
-This will expose a local server on port `8090`. You can also then run artisan commands in the container.
+This will expose a local server on port `80` serving your local files. First you will need to run composer.
 
 ```bash
-$ docker-compose run opencycle php artisan migrate
+$ composer install
 ```
 
-## Artisan Serve
+Then you can also then run required artisan commands in the container.
+
+```bash
+$ docker-compose run opencycle php artisan key:generate
+```
+
+Or open a shell if you need.
+
+```bash
+$ docker-compose run opencycle sh
+```
+
+### Artisan Serve
 
 You can also build the app manually and serve the application with the built in PHP web server.
 
@@ -27,6 +43,15 @@ $ git clone git@github.com:opencycle/opencycle.git .
 $ composer install
 $ yarn install && yarn production
 $ php artisan serve
+```
+
+## Config
+
+You will need to set your app key and link the storage directory.
+
+```bash
+$ php artisan key:generate
+$ php artisan storage:link
 ```
 
 ## Dummy data
