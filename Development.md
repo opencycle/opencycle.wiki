@@ -54,9 +54,17 @@ $ php artisan key:generate
 $ php artisan storage:link
 ```
 
-## Dummy data
+## Seeding
 
-You can seed extra dummy data for local development by running the development seeder.
+You will need to seed the required data in the database.
+
+```bash
+$ php artisan db:seed
+```
+
+### Dummy data
+
+You can also optionally seed extra dummy data for local development by running the development seeder.
 
 ```bash
 $ php artisan db:seed --class=DevelopmentSeeder
