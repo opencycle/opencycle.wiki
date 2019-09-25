@@ -70,6 +70,8 @@ You can also optionally seed extra dummy data for local development by running t
 $ php artisan db:seed --class=DevelopmentSeeder
 ```
 
+You can then log in as `admin@opencycle.org` with the password `password`.
+
 ## Testing
 
 Tests are run with [PHPUnit](https://phpunit.de/).
