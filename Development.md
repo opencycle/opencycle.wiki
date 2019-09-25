@@ -19,19 +19,19 @@ $ docker-compose up -d
 This will expose a local server on port `80` serving your local files. First you will need to run composer.
 
 ```bash
-$ composer install
+$ docker run --rm --volume $PWD:/app composer install
 ```
 
-Then you can also then run required artisan commands in the container.
+Then you can also then run required artisan commands in the running container.
 
 ```bash
-$ docker-compose run opencycle php artisan key:generate
+$ docker-compose exec opencycle php artisan key:generate
 ```
 
-Or open a shell if you need.
+Or open a shell in a new container if you need.
 
 ```bash
-$ docker-compose run opencycle sh
+$ docker-compose run --rm opencycle sh
 ```
 
 ### Artisan Serve
